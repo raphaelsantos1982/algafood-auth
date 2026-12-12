@@ -30,7 +30,12 @@ public class AuthorizationServerConfig
 				.secret(passwordEncoder.encode("web123"))
 				.authorizedGrantTypes("password")
 				.scopes("write", "read")
-				.accessTokenValiditySeconds(60 * 60 * 6); // 6 horas (padrão é 12 horas)
+				.accessTokenValiditySeconds(60 * 60 * 6) // 6 horas (padrão é 12 horas)
+				.and()
+				// usuario criado pra ser usado pelo Resource Server (algafood) para verificar se o access token é valido. 
+				// usuari acima seria do client 
+				.withClient("checktoken")
+					.secret(passwordEncoder.encode("check123"));
 	}
 	
 	@Override
