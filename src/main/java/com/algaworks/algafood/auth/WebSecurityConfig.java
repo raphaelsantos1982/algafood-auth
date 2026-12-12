@@ -15,6 +15,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+		
+		// Aqui sao as informações do Resource Owner - Infomações do usuário que vai acessar o Resource Server (algafood). O Resource Owner é o usuário final que possui os recursos protegidos no Resource Server. Ele é responsável por conceder ou negar acesso aos seus recursos, geralmente através de autenticação e autorização. No contexto do OAuth2, o Resource Owner é o usuário que autoriza um cliente a acessar seus recursos em seu nome.
+													// Infomfações da aplicação ficam no AuthorizationServerConfig, que é o cliente OAuth2 que vai solicitar o access token ao Authorization Server para acessar os recursos do Resource Server (algafood).
 		auth.inMemoryAuthentication()
 			.withUser("thiago")
 				.password(passwordEncoder().encode("123"))
